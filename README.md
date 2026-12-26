@@ -1,5 +1,7 @@
 # Meta Ads Post ID Finder
 
+A Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in the Ads table with one-click copy, for reusing existing posts when duplicating ads. Plain JS and CSS, no build step, no dependencies, no server.
+
 ## Load it
 1. Unzip. Open `chrome://extensions` and turn on Developer mode.
 2. Click Load unpacked and pick this folder.
@@ -8,10 +10,21 @@
 ## Use it
 - Post ID column: sits after Ad and scrolls with the other columns. Click to copy. Resize the Ad column as usual.
 - Look up: rechecks captured data. It never guesses. If it fails, open the ad's Preview (this may load its data) and click again. It does not click through Preview/Share for you.
+- Popup: hide the column, switch between post ID and full `PAGEID_POSTID`, see live counts, copy debug info.
 
 Test: `node --test tests/core.test.js`
 
 ## Privacy
 Everything stays in your browser. Nothing is sent anywhere.
 
-Developers and AI agents: see AGENTS.md.
+## Publishing (v1.6.2)
+
+- **Step-by-step Chrome Web Store guide + copy-paste listing:** `store/PUBLISHING.md`
+- **Upload package:** `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.2.zip` (runtime files only)
+- **Landing page:** `site/index.html` (static, SEO meta + Open Graph + JSON-LD; deploy notes in `site/README.md`)
+- **Privacy policy:** `site/privacy.html`
+- **Store assets:** `store/screenshots/` (3 × 1280×800 PNG cropped/redacted from real captures), `store/promo/` (small tile + marquee), `store/icon-128.png`
+- **Re-render promo tiles and OG image:** `./scripts/render-assets.sh` (from real screenshots via `store/promo/promo.html`)
+- **Re-process raw screenshots (private, gitignored in `store/source/`):** `python3 scripts/process-screenshots.py`
+
+Developers and AI agents: see `AGENTS.md`.

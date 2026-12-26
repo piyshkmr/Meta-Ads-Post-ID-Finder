@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta Ads Post ID Finder: Copy Facebook Post IDs in Ads Manager</title>
+  <meta name="description" content="See every ad's Facebook Post ID right in Meta Ads Manager. One-click copy, full Page_Post ID toggle, and a private-by-design Chrome extension.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://your-domain.com/">
+  <meta name="theme-color" content="#0866ff">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Meta Ads Post ID Finder">
+  <meta property="og:title" content="Meta Ads Post ID Finder: Copy Facebook Post IDs in Ads Manager">
+  <meta property="og:description" content="Adds a Post ID column to Meta Ads Manager. Click once to copy the Facebook post ID, with no Preview, no guessing, and no data sent anywhere.">
+  <meta property="og:url" content="https://your-domain.com/">
+  <meta property="og:image" content="https://your-domain.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meta Ads Post ID Finder showing a Post ID column in the Meta Ads Manager Ads table with one-click copy">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meta Ads Post ID Finder: Copy Facebook Post IDs in Ads Manager">
+  <meta name="twitter:description" content="See every ad's Facebook Post ID right in Meta Ads Manager and copy it in one click. Free, private Chrome extension.">
+  <meta name="twitter:image" content="https://your-domain.com/assets/og-image.png">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-128.png">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://your-domain.com/#website",
+        "url": "https://your-domain.com/",
+        "name": "Meta Ads Post ID Finder",
+        "description": "A Chrome extension that shows every ad's Facebook Post ID in Meta Ads Manager with one-click copy.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://your-domain.com/#app",
+        "name": "Meta Ads Post ID Finder",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Chrome Extension",
+        "operatingSystem": "Chrome",
+        "browserRequirements": "Requires Chrome 111 or newer",
+        "softwareVersion": "1.6.2",
+        "url": "https://your-domain.com/",
+        "installUrl": "https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID",
+        "downloadUrl": "https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID",
+        "description": "Shows each ad's Facebook Post ID in the Meta Ads Manager Ads table with one-click copy and an optional full Page_Post ID mode.",
+        "screenshot": [
+          "https://your-domain.com/assets/screenshots/01-post-id-column.png",
+          "https://your-domain.com/assets/screenshots/02-one-click-copy.png",
+          "https://your-domain.com/assets/screenshots/03-popup-live-counts.png"
+        ],
+        "featureList": [
+          "Post ID column in Meta Ads Manager",
+          "One-click copy to clipboard",
+          "Full Page_Post ID toggle",
+          "Honest Look up state that never guesses",
+          "Private by design with no network requests",
+          "Scrolls with metrics and keeps the Ad column resizable"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://your-domain.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find the Facebook Post ID of a Meta ad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Meta Ads Manager and go to the Ads tab. With Meta Ads Post ID Finder installed, a Post ID column appears beside Ad name, showing each ad's numeric Facebook post ID. Click the ID to copy it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the Post ID column appear in Ads Manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the first item in the horizontally scrolling part of the Ads table, right after the frozen Ad column. It scrolls with your metrics and the last column stays reachable. The Ad column can still be resized and stays sticky."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between the post ID and the full ID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default the extension copies the numeric post ID, for example 122214910166786130. Turn on Copy full ID (page and post) in the popup to copy the full PAGEID_POSTID pair, for example 631181600070474_122214910166786130."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the column say Look up instead of showing an ID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meta loads ad data as you browse. If the extension has not seen the matching response yet, it shows Look up instead of guessing. Open the ad's Preview, which can trigger the data to load, then click Look up again. It never matches by row order, name, or index because a wrong ID is worse than none."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Meta Ads Post ID Finder collect or send my data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no server and no analytics. Everything happens in your browser. The extension only saves your two popup preferences with Chrome storage. See the privacy policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it keep working if Meta changes Ads Manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The extension reads Ads Manager's table structure and response data, which Meta can change. When something does not match, it fails safely by showing nothing or Look up rather than a wrong ID. Updates are published through the Chrome Web Store."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Chrome version do I need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chrome 111 or newer on desktop. The extension runs only on adsmanager.facebook.com and facebook.com/adsmanager."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this extension affiliated with Meta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Meta Ads Post ID Finder is an independent tool and is not affiliated with or endorsed by Meta Platforms, Inc. Facebook and Meta are trademarks of Meta Platforms, Inc."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Meta Ads Post ID Finder home">
+        <img src="assets/icons/icon-128.png" width="32" height="32" alt="">
+        <span>Meta Ads Post ID Finder</span>
+      </a>
+      <div class="nav-links">
+        <a href="#why">Why it helps</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID" target="_blank" rel="noopener">Add to Chrome</a>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        </summary>
+        <div class="mobile-menu">
+          <a class="mobile-cta" href="https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID" target="_blank" rel="noopener">Add to Chrome (Free)</a>
+          <a href="#why">Why it helps</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy policy</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free Chrome extension for Meta Ads Manager</p>
+          <h1>Find every ad's <span class="accent">Facebook Post ID</span> right in Ads Manager.</h1>
+          <p class="hero-lead">Meta Ads Post ID Finder adds a Post ID column to your Ads table. One click copies it, with no Preview, no guessing, and no digging through links.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID" target="_blank" rel="noopener">
+              Add to Chrome (Free)
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn-ghost-light btn-lg" href="#how-it-works">See how it works</a>
+          </div>
+          <ul class="hero-points">
+            <li>No account</li>
+            <li>No tracking</li>
+            <li>Chrome 111+</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="shot-frame hero-frame">
+            <img src="assets/screenshots/01-post-id-column.png" width="1280" height="800" alt="Meta Ads Manager Ads tab with the new Post ID column outlined in blue, showing numeric Facebook post IDs and copy icons." fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M12 9h6M12 13h4"/></svg>
+          <span>Post ID column<small>Right beside Ad name</small></span>
+        </div>
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          <span>One-click copy<small>Instant “Copied” feedback</small></span>
+        </div>
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg>
+          <span>Post ID or full ID<small>PAGEID_POSTID with one toggle</small></span>
+        </div>
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Private by design<small>Nothing leaves your browser</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow-dark">Why Post ID Finder</p>
+          <h2>Your Post ID is missing from the Ads table. Until now.</h2>
+          <p class="lead">When you duplicate an ad or reuse an existing post, you need the Facebook post ID. Meta Ads Manager hides it behind Preview and a link you have to decode by hand. Post ID Finder puts it where you already look, right beside the ad name.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card bad">
+            <span class="num">01</span>
+            <h3>Before: Preview, link, decode</h3>
+            <p>Open each ad's Preview, copy the link, and pick the post ID out of a long URL, ad after ad and campaign after campaign.</p>
+          </article>
+          <article class="benefit-card good">
+            <span class="num">02</span>
+            <h3>After: one click in the table</h3>
+            <p>A Post ID column sits beside Ad name with each ad's Facebook post ID already in place. Click it and paste it wherever you need it.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="num">03</span>
+            <h3>If data isn't there: Look up</h3>
+            <p>When an ID hasn't been captured yet, the column says “Look up”. Open the ad's Preview, click again, and the extension resolves it without guessing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow-dark">Features</p>
+          <h2>Everything you need to grab a Post ID, and nothing you don't.</h2>
+          <p class="lead">Built for the Ads Manager table. It stays out of Meta's way, keeps your Ad column working normally, and never sends data anywhere.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16M13 9h5M13 13h3.5"/></svg>
+            </div>
+            <h3>Post ID column in the table</h3>
+            <p>Sits right after Ad name, scrolls with your metrics, and keeps the last column reachable. Your frozen Ad column stays sticky and resizable.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            </div>
+            <h3>One-click copy</h3>
+            <p>Click any ID to put it on your clipboard. The button turns green and confirms with a checkmark and “Copied”. No menus, no dialogs.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg>
+            </div>
+            <h3>Post ID or full Page_Post ID</h3>
+            <p>Copy just the numeric post ID by default, or flip “Copy full ID (page and post)” in the popup to copy the complete <code>PAGEID_POSTID</code> value.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v3M11 13.5v.2"/></svg>
+            </div>
+            <h3>Honest “Look up”. Never a guess.</h3>
+            <p>If an ID hasn't been captured, the column says “Look up” instead of matching by row order, name, or index. A wrong ID is worse than none.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M7.5 9h5M7.5 12.5h8"/></svg>
+            </div>
+            <h3>Live status in the popup</h3>
+            <p>The toolbar popup shows how many ads are in view and how many Post IDs were found, with switches to hide the column or switch to full IDs.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Private by design</h3>
+            <p>No servers, no analytics, no ads, no remote code. The extension makes zero network requests and never sends your data anywhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container how-grid">
+        <div>
+          <p class="eyebrow-dark">How it works</p>
+          <h2>From Ads table to clipboard in one click.</h2>
+          <p class="lead">Install it once. The next time you open the Ads tab in Meta Ads Manager, the Post ID column is waiting for you.</p>
+          <ol class="steps">
+            <li>
+              <span class="step-n">1</span>
+              <div>
+                <h3>Install and open Ads Manager</h3>
+                <p>Add Meta Ads Post ID Finder to Chrome, then open Meta Ads Manager and go to the Ads tab.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">2</span>
+              <div>
+                <h3>Find the Post ID column</h3>
+                <p>A new Post ID column appears beside Ad name and scrolls with your metrics. The Ad column still resizes and stays sticky as usual.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-n">3</span>
+              <div>
+                <h3>Click an ID to copy</h3>
+                <p>The button turns green and says “Copied”. Prefer the full pair? Turn on “Copy full ID” in the popup and the column widens to fit <code>PAGEID_POSTID</code>.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="how-shot">
+          <div class="shot-frame">
+            <img src="assets/screenshots/02-one-click-copy.png" width="1280" height="800" alt="Close-up of the Ads Manager table with the new Post ID column outlined in blue; the clicked row shows a green Copied confirmation." loading="lazy" decoding="async">
+          </div>
+          <p class="shot-caption">Clicking a Post ID copies it and confirms with “Copied”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow-dark">Screenshots</p>
+          <h2>See Meta Ads Post ID Finder in action.</h2>
+          <p class="lead">Real captures from Meta Ads Manager: the Post ID column, one-click copy with its green “Copied” state, and the popup with live counts. Account and ad names are obscured, and a blue outline marks the new column.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot-card wide">
+            <img src="assets/screenshots/01-post-id-column.png" width="1280" height="800" alt="Meta Ads Manager Ads tab with the new Post ID column outlined in blue, showing numeric Facebook post IDs and copy icons." loading="lazy" decoding="async">
+            <figcaption>
+              <strong>The Post ID column</strong>
+              <span>Every ad's Facebook Post ID sits beside Ad and scrolls with the rest of your metrics. The blue outline marks the new column.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/02-one-click-copy.png" width="1280" height="800" alt="Close-up of the Ads Manager table with the new Post ID column outlined in blue; the clicked ID shows a green Copied confirmation." loading="lazy" decoding="async">
+            <figcaption>
+              <strong>One-click copy</strong>
+              <span>Click any ID and the row confirms with a green “Copied” state tied to that ad.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/03-popup-live-counts.png" width="1280" height="800" alt="The Meta Ads Post ID Finder popup showing Show Post ID column and Copy full ID toggles, plus Ads in view, Post IDs found and Captured in total counts." loading="lazy" decoding="async">
+            <figcaption>
+              <strong>Live status in the popup</strong>
+              <span>The popup shows what was captured in this tab, with switches to hide the column or copy the full <code>PAGEID_POSTID</code> pair.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-band">
+          <div>
+            <span class="privacy-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+              Private by design
+            </span>
+            <h2>Your ad data stays in your browser.</h2>
+            <p>Post ID Finder has no servers, no analytics, and no account. It reads the Ads Manager pages you already have open, uses the IDs only to draw the column, and never sends them anywhere. <a href="privacy.html">Read the privacy policy</a>.</p>
+          </div>
+          <ul class="privacy-checks">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              <span>No network requests, no tracking, no ads</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              <span>Post IDs live in memory for the open tab only</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              <span>Only two settings are saved using Chrome storage sync</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              <span>Clipboard is written only when you click an ID</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow-dark">FAQ</p>
+          <h2>Questions about finding Post IDs in Meta Ads Manager.</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>How do I find the Facebook Post ID of a Meta ad?</summary>
+            <p>Open Meta Ads Manager and go to the Ads tab. With Meta Ads Post ID Finder installed, a Post ID column appears beside Ad name, showing each ad's numeric Facebook post ID. Click the ID to copy it.</p>
+          </details>
+          <details>
+            <summary>Where does the Post ID column appear in Ads Manager?</summary>
+            <p>It is the first item in the horizontally scrolling part of the Ads table, right after the frozen Ad column. It scrolls with your metrics and the last column stays reachable. The Ad column can still be resized and stays sticky.</p>
+          </details>
+          <details>
+            <summary>What is the difference between the post ID and the full ID?</summary>
+            <p>By default the extension copies the numeric post ID (for example <code>122214910166786130</code>). Turn on “Copy full ID (page and post)” in the popup to copy the full <code>PAGEID_POSTID</code> pair (for example <code>631181600070474_122214910166786130</code>).</p>
+          </details>
+          <details>
+            <summary>Why does the column say “Look up” instead of showing an ID?</summary>
+            <p>Meta loads ad data as you browse. If the extension has not seen the matching response yet, it shows “Look up” instead of guessing. Open the ad's Preview, which can trigger the data to load, then click “Look up” again. It never matches by row order, name, or index because a wrong ID is worse than none.</p>
+          </details>
+          <details>
+            <summary>Does Meta Ads Post ID Finder collect or send my data?</summary>
+            <p>No. There is no server and no analytics. Everything happens in your browser. The extension only saves your two popup preferences with Chrome storage. See the <a href="privacy.html">privacy policy</a> for details.</p>
+          </details>
+          <details>
+            <summary>Will it keep working if Meta changes Ads Manager?</summary>
+            <p>The extension reads Ads Manager's table structure and response data, which Meta can change. When something does not match, it fails safely by showing nothing or “Look up” rather than a wrong ID. Updates are published through the Chrome Web Store.</p>
+          </details>
+          <details>
+            <summary>Which Chrome version do I need?</summary>
+            <p>Chrome 111 or newer on desktop. The extension runs only on <code>adsmanager.facebook.com</code> and <code>facebook.com/adsmanager</code>.</p>
+          </details>
+          <details>
+            <summary>Is this extension affiliated with Meta?</summary>
+            <p>No. Meta Ads Post ID Finder is an independent tool and is not affiliated with or endorsed by Meta Platforms, Inc. Facebook and Meta are trademarks of Meta Platforms, Inc.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-wrap">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Stop hunting for Facebook Post IDs.</h2>
+            <p>Add the Post ID column to Meta Ads Manager and copy what you need in one click.</p>
+            <p class="cta-meta">Free · Chrome 111+ · No account required</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/YOUR_EXTENSION_ID" target="_blank" rel="noopener">
+            Add to Chrome (Free)
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top">
+          <img src="assets/icons/icon-128.png" width="28" height="28" alt="">
+          <span>Meta Ads Post ID Finder</span>
+        </a>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="mailto:support@your-domain.com">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="small">© 2026 Meta Ads Post ID Finder. Not affiliated with or endorsed by Meta Platforms, Inc. Facebook and Meta are trademarks of Meta Platforms, Inc.</p>
+        <p class="small">Made for Meta Ads Manager on desktop Chrome.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
