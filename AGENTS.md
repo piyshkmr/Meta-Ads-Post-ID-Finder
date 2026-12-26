@@ -1,7 +1,7 @@
 # AGENTS.md: guide for AI coding agents
 
 ## Product
-Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in the Ads table with one-click copy, for reusing existing posts when duplicating ads. Plain JS and CSS, no build step, no dependencies, no server.
+Meta Ads Post ID Finder: a Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in the Ads table with one-click copy, for reusing existing posts when duplicating ads. Plain JS and CSS, no build step, no dependencies, no server.
 
 ## Files
 - `manifest.json`: two content scripts (MAIN and isolated world), popup, permissions `clipboardWrite` and `storage`.

@@ -1,4 +1,4 @@
-# Ads Manager Inline Post ID
+# Meta Ads Post ID Finder
 
 ## Load it
 1. Unzip. Open `chrome://extensions` and turn on Developer mode.

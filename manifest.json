@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Ads Manager Inline Post ID",
+  "name": "Meta Ads Post ID Finder",
   "version": "1.6.1",
   "description": "Shows each ad's Facebook Post ID in the Ads table, with one-click copy.",
   "permissions": [
