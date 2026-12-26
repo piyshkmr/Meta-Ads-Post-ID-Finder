@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Ads Manager Inline Post ID",
+  "version": "1.6.1",
+  "description": "Shows each ad's Facebook Post ID in the Ads table, with one-click copy.",
+  "permissions": [
+    "clipboardWrite",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://adsmanager.facebook.com/*",
+        "https://www.facebook.com/adsmanager/*"
+      ],
+      "js": [
+        "core.js",
+        "inject.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://adsmanager.facebook.com/*",
+        "https://www.facebook.com/adsmanager/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

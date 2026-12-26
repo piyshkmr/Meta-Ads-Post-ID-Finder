@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Toolbar popup: two settings, live status and a debug export. -->
+<style>
+  body{width:280px;margin:0;padding:16px;font:14px/20px system-ui,sans-serif;color:#1c2b33;background:#fff}
+  h1{margin:0 0 8px;font-size:16px}
+  label{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer}
+  input{width:16px;height:16px;margin:0;accent-color:#0064d1}
+  pre{margin:12px 0;padding:10px 0;border-block:1px solid #dadde1;font:12px/18px system-ui,sans-serif;color:#65676b;white-space:pre-wrap}
+  button{width:100%;height:36px;border:1px solid #ccd0d5;border-radius:6px;background:#fff;font:600 14px system-ui,sans-serif;color:inherit;cursor:pointer}
+  button:hover{background:#f2f3f5}
+</style>
+<h1>Post ID for Ads Manager</h1>
+<label><input type="checkbox" id="enabled">Show Post ID column</label>
+<label><input type="checkbox" id="full">Copy full ID (page and post)</label>
+<pre id="stats" role="status">Checking this tab…</pre>
+<button id="debug" type="button">Copy debug info</button>
+<script src="popup.js"></script>

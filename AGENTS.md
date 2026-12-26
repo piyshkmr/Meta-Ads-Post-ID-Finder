@@ -1,0 +1,41 @@
+# AGENTS.md: guide for AI coding agents
+
+## Product
+Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in the Ads table with one-click copy, for reusing existing posts when duplicating ads. Plain JS and CSS, no build step, no dependencies, no server.
+
+## Files
+- `manifest.json`: two content scripts (MAIN and isolated world), popup, permissions `clipboardWrite` and `storage`.
+- `core.js`: pure parsing, store, validation, formatting. Loaded by both worlds and by tests.
+- `inject.js`: MAIN world, `document_start`. Reads clones of fetch/XHR responses.
+- `content.js`: column UI, copy, popup stats.
+- `styles.css`: column. `popup.html`, `popup.js`: settings and diagnostics.
+- `tests/core.test.js`: `node --test tests/core.test.js`.
+
+## Data flow
+network / embedded JSON → `core.extract` → records `{adId, creativeId, effectiveObjectStoryId, objectStoryId}` → `postMessage` (`postid-inject`) → store in content.js → column. content.js sends `postid-ready` to replay records it missed. Story ID is `PAGEID_POSTID`; effective wins over object.
+
+## Never break these
+1. Never guess. No queue, index or name matching. Unknown or conflicting shows "Look up". A wrong ID is worse than none.
+2. Read the ad ID from the row at click time; React recycles rows.
+3. Rendering must be idempotent (MutationObserver loop).
+4. Column events must not reach Meta's row handlers.
+5. Never alter page requests or responses. Never send data anywhere.
+6. No innerHTML with captured data (only the constant icons).
+
+## Meta DOM contract (seen December 2026; may change)
+- Ad name header: `data-surface="/am/table/table_cell:forObjectType(name,ADGROUP)"`, inside `[role="row"]` inside `[role="table"]`.
+- Rows: ancestor `data-surface="/am/table/table_row:<AD_ID>unit"`.
+- Scrolling strips: divs with inline `transform: translate(-Xpx, ...)` and the same inline `width` as the header's scrolling strip. The header strip's parent width is the viewport.
+
+## Layout
+Post ID is the first item of every scrolling strip, fixed width (210px, 340px full), not resizable. Cells are pushed by `--postid-shift = width * (1 - x / maxScroll)`, so the last column stays reachable. Never put it in the frozen Ad column or style that column: Meta's resizer must work normally. Header and footer are plain white. `paint` copies background and borders from the neighbouring Meta cell (stripes, hover, header line); never hardcode row colours.
+
+## Making changes
+- No IDs: popup "Captured in total" zero means response keys changed (`adIdOf` in core.js). No column: surfaces or strip structure changed (`sync` in content.js).
+- Type: 14px, header bold. Add a test for parser changes; bump the version.
+
+## Manual check
+One ID per ad; header aligned; Ad column resizes and stays sticky; Post ID scrolls with metrics; last column reachable; no blank gaps mid-scroll; copy feedback; popup toggles.
+
+## Known limits
+Meta virtualizes row cells horizontally, so a cell may blank briefly near the left edge mid-scroll. "Look up" does not automate Preview.
