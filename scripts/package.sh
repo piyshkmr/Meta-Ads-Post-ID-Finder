@@ -18,6 +18,7 @@ rm -f "$OUT"
 # Runtime files only. Keep out tests, docs, raw captures, site, scripts, promo art.
 zip -q -r "$OUT" \
   manifest.json \
+  background.js \
   core.js \
   inject.js \
   content.js \

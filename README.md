@@ -10,18 +10,19 @@ A Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in
 ## Use it
 - Post ID column: sits after Ad and scrolls with the other columns. Click to copy. Resize the Ad column as usual.
 - Look up: rechecks captured data. It never guesses. If it fails, open the ad's Preview (this may load its data) and click again. It does not click through Preview/Share for you.
-- Popup: hide the column, switch between post ID and full `PAGEID_POSTID`, see live counts, copy debug info.
+- Popup: hide the column, switch between post ID and full `PAGEID_POSTID`, see live counts, copy debug info, and open the feedback form on the website.
 
 Test: `node --test tests/core.test.js`
 
 ## Privacy
-Everything stays in your browser. Nothing is sent anywhere.
+The extension keeps all ad data in your browser and sends nothing. The optional feedback link in the popup and the uninstall feedback page open forms on the website, powered by Tally; answers are only sent when you submit a form.
 
-## Publishing (v1.6.2)
+## Publishing (v1.6.3)
 
 - **Step-by-step Chrome Web Store guide + copy-paste listing:** `store/PUBLISHING.md`
-- **Upload package:** `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.2.zip` (runtime files only)
+- **Upload package:** `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.3.zip` (runtime files only)
 - **Landing page:** `site/index.html` (static, SEO meta + Open Graph + JSON-LD; deploy notes in `site/README.md`)
+- **Feedback forms:** `site/feedback.html` (linked from the popup) and `site/uninstall-feedback.html` (opened after uninstall), both embedded from Tally and redirecting to `site/thank-you.html` on submission
 - **Privacy policy:** `site/privacy.html`
 - **Store assets:** `store/screenshots/` (3 × 1280×800 PNG cropped/redacted from real captures), `store/promo/` (small tile + marquee), `store/icon-128.png`
 - **Re-render promo tiles and OG image:** `./scripts/render-assets.sh` (from real screenshots via `store/promo/promo.html`)

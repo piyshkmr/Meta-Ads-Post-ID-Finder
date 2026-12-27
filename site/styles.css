@@ -536,6 +536,89 @@ h2 {
 .doc td { color: #33475f; }
 .doc td code { font: 600 .9em/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1e3a5f; }
 
+/* ---------- Embedded forms (Tally) ---------- */
+body.form-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.form-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.form-bar .brand { font-size: 14.5px; gap: 9px; }
+.form-bar .brand img { width: 28px; height: 28px; }
+.form-back {
+  color: var(--blue-dark);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.form-back:hover { color: var(--blue); }
+.form-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+}
+.form-main iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Thank you ---------- */
+.thanks-band {
+  padding: 96px 24px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.thanks-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 48px 42px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.thanks-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-soft);
+  border: 1px solid #b7dfc5;
+  color: var(--green);
+}
+.thanks-card .eyebrow-dark { margin-bottom: 10px; }
+.thanks-card h1 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.thanks-card .lead { margin: 0 auto 28px; max-width: 420px; font-size: 16.5px; }
+.thanks-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
   .hero-inner { grid-template-columns: 1fr; gap: 42px; padding-top: 64px; padding-bottom: 76px; }
@@ -570,6 +653,12 @@ h2 {
 
 @media (max-width: 560px) {
   .container { padding: 0 18px; }
+  .form-bar { height: 52px; padding: 0 16px; gap: 10px; }
+  .form-bar .brand { font-size: 13.5px; }
+  .form-bar .brand img { width: 26px; height: 26px; }
+  .form-back { font-size: 13px; }
+  .thanks-band { padding: 56px 18px; }
+  .thanks-card { padding: 36px 24px; }
   .nav { gap: 10px; height: 62px; }
   .nav-cta { display: none; }
   .brand span { font-size: 14px; }

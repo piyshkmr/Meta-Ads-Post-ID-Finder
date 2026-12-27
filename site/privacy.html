@@ -50,10 +50,10 @@
     <div class="doc">
       <div class="callout">
         <strong>The short version</strong>
-        <p>Meta Ads Post ID Finder collects no personal data, sends nothing off your device, and contains no analytics, ads, or tracking. Post IDs are used in memory to draw the column and are gone when you close the tab.</p>
+        <p>Meta Ads Post ID Finder collects no personal data through the extension, sends nothing off your device, and contains no analytics, ads, or tracking. Post IDs are used in memory to draw the column and are gone when you close the tab. Optional feedback and uninstall forms live on the website and are submitted directly to Tally, our form provider.</p>
       </div>
 
-      <p><strong>Last updated:</strong> December 26, 2026<br>
+      <p><strong>Last updated:</strong> December 27, 2026<br>
       <strong>Effective date:</strong> December 26, 2026</p>
 
       <h2>1. Who we are</h2>
@@ -66,11 +66,13 @@
         <li><strong>Page content.</strong> The extension reads the Ads Manager table on <code>adsmanager.facebook.com</code> and <code>www.facebook.com/adsmanager</code> to draw the Post ID column and to know which row was clicked. This content is not stored.</li>
         <li><strong>Your two settings.</strong> The extension saves two preferences: whether the Post ID column is shown, and whether to copy the full Page_Post ID. These use <code>chrome.storage.sync</code>. Chrome may sync these settings across devices signed in to your Google account under Google's own terms. No ad IDs, post IDs, account names, or browsing data are saved.</li>
         <li><strong>Clipboard.</strong> When you click a Post ID, the extension writes that ID to your clipboard. The extension does not read your clipboard, and it only writes when you click.</li>
+        <li><strong>Optional feedback forms (website pages, not the extension).</strong> The popup has a “Send feedback” link, and after you uninstall the extension Chrome opens an uninstall feedback page. Both open pages on our website with embedded Tally forms. The extension does not fill in or send these forms; anything you enter is submitted directly to Tally when you choose to submit it, under <a href="https://tally.so/privacy" target="_blank" rel="noopener">Tally's privacy policy</a>. You can simply close the page without submitting.</li>
       </ul>
 
       <h2>3. What we do not collect</h2>
+      <p>The extension does not collect any of the following:</p>
       <ul>
-        <li>No personally identifiable information, account details, or passwords.</li>
+        <li>Personally identifiable information, account details, or passwords.</li>
         <li>No browsing history, ad performance data, or campaign data sent to us or anyone else.</li>
         <li>No analytics, telemetry, crash reporting, advertising identifiers, or tracking pixels.</li>
         <li>No selling, renting, or sharing of data with third parties.</li>
@@ -78,6 +80,7 @@
 
       <h2>4. Network requests and remote code</h2>
       <p>The extension makes no network requests of its own. It does not load remote scripts, remote stylesheets, or remote configuration. All code is included in the extension package you install from the Chrome Web Store. It never alters Meta Ads Manager's own requests or responses.</p>
+      <p>The optional feedback and uninstall form pages are regular website pages, not part of the extension. When you open one, your browser loads that page and Tally's embedded form script from Tally, which may set cookies or process your form submission under Tally's own privacy policy. The extension does not read the form or receive a copy of your answers.</p>
 
       <h2>5. Permissions and why they are used</h2>
       <table>
@@ -104,7 +107,7 @@
       <p>Captured Post IDs live in the tab's memory and are cleared when the tab is reloaded or closed. To remove your saved settings, turn both options off, or uninstall the extension from Chrome (<code>chrome://extensions</code>). You can also clear synced Chrome extension data through your Google account's sync settings.</p>
 
       <h2>7. Data we transmit or share</h2>
-      <p>None. We do not transmit, sell, trade, or otherwise share any data with anyone. The Chrome Web Store handles distribution and updates under Google's privacy policy.</p>
+      <p>The extension transmits and shares nothing. We do not transmit, sell, trade, or otherwise share any data with anyone. If you choose to submit an optional feedback or uninstall form, your answers are sent to Tally as the form provider and are used only to understand your feedback. The Chrome Web Store handles distribution and updates under Google's privacy policy.</p>
 
       <h2>8. Security</h2>
       <p>The extension is built with a small, local-only codebase: no servers, no remote code, no third-party dependencies at runtime, and no storage of ad or post IDs. It renders captured data as text only, never as HTML.</p>
@@ -135,6 +138,7 @@
           <a href="index.html#screenshots">Screenshots</a>
           <a href="index.html#faq">FAQ</a>
           <a href="privacy.html">Privacy policy</a>
+          <a href="feedback.html">Feedback</a>
           <a href="mailto:support@your-domain.com">Support</a>
         </div>
       </div>

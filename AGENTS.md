@@ -4,12 +4,14 @@
 Meta Ads Post ID Finder: a Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in the Ads table with one-click copy, for reusing existing posts when duplicating ads. Plain JS and CSS, no build step, no dependencies, no server.
 
 ## Files
-- `manifest.json`: two content scripts (MAIN and isolated world), popup, permissions `clipboardWrite` and `storage`.
+- `manifest.json`: two content scripts (MAIN and isolated world), background service worker, popup, permissions `clipboardWrite` and `storage`.
+- `background.js`: sets the uninstall feedback page URL.
 - `core.js`: pure parsing, store, validation, formatting. Loaded by both worlds and by tests.
 - `inject.js`: MAIN world, `document_start`. Reads clones of fetch/XHR responses.
 - `content.js`: column UI, copy, popup stats.
-- `styles.css`: column. `popup.html`, `popup.js`: settings and diagnostics.
+- `styles.css`: column. `popup.html`, `popup.js`: settings, diagnostics, feedback link.
 - `tests/core.test.js`: `node --test tests/core.test.js`.
+- `site/`: landing page, privacy policy, Tally feedback form pages (`feedback.html`, `uninstall-feedback.html`), shared `forms.js` redirect, and `thank-you.html`.
 
 ## Data flow
 network / embedded JSON → `core.extract` → records `{adId, creativeId, effectiveObjectStoryId, objectStoryId}` → `postMessage` (`postid-inject`) → store in content.js → column. content.js sends `postid-ready` to replay records it missed. Story ID is `PAGEID_POSTID`; effective wins over object.
@@ -32,6 +34,7 @@ Post ID is the first item of every scrolling strip, fixed width (210px, 340px fu
 
 ## Making changes
 - No IDs: popup "Captured in total" zero means response keys changed (`adIdOf` in core.js). No column: surfaces or strip structure changed (`sync` in content.js).
+- Feedback/uninstall pages: replace `https://your-domain.com` in `background.js` and `popup.html` along with `site/`; Tally form submit -> `forms.js` -> `thank-you.html`.
 - Type: 14px, header bold. Add a test for parser changes; bump the version.
 
 ## Manual check

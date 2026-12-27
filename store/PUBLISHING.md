@@ -1,12 +1,12 @@
 # Publish Meta Ads Post ID Finder to the Chrome Web Store
 
-Everything needed for the first public release (v1.6.2) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
+Everything needed for the first public release (v1.6.3) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
 
 > **One-time placeholders to replace before going live**
 >
 > | Placeholder | Replace with | Found in |
 > | --- | --- | --- |
-> | `https://your-domain.com` | Your live landing page origin (no trailing slash) | `site/index.html`, `site/privacy.html`, `site/robots.txt`, `site/sitemap.xml` |
+> | `https://your-domain.com` | Your live landing page origin (no trailing slash) | `site/index.html`, `site/privacy.html`, `site/feedback.html`, `site/thank-you.html`, `site/robots.txt`, `site/sitemap.xml`, `background.js`, `popup.html` |
 > | `YOUR_EXTENSION_ID` | The 32-character item ID from the Chrome Web Store dashboard URL | `site/index.html`, `site/privacy.html` |
 > | `support@your-domain.com` | A support email you monitor | `site/index.html`, `site/privacy.html`, this file |
 >
@@ -18,7 +18,7 @@ Everything needed for the first public release (v1.6.2) in one place: checklist,
 
 | Asset | Path | Spec | Status |
 | --- | --- | --- | --- |
-| Extension upload package | `dist/meta-ads-post-id-finder-v1.6.2.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
+| Extension upload package | `dist/meta-ads-post-id-finder-v1.6.3.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
 | Store icon | `store/icon-128.png` | 128 × 128 PNG | Ready |
 | Screenshot 1 | `store/screenshots/01-post-id-column.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Screenshot 2 | `store/screenshots/02-one-click-copy.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
@@ -26,6 +26,7 @@ Everything needed for the first public release (v1.6.2) in one place: checklist,
 | Small promo tile | `store/promo/small-promo-tile-440x280.png` | 440 × 280, 24-bit PNG, no alpha | Ready |
 | Marquee promo tile (optional) | `store/promo/marquee-1400x560.png` | 1400 × 560, 24-bit PNG, no alpha | Ready |
 | Landing page | `site/index.html` + `site/styles.css` + `site/assets/` | Static HTML/CSS, no build step | Ready (replace placeholders) |
+| Feedback forms | `site/feedback.html`, `site/uninstall-feedback.html`, `site/forms.js`, `site/thank-you.html` | Static HTML + Tally embeds; both redirect to the thank-you page | Ready (replace placeholders) |
 | Privacy policy | `site/privacy.html` | Static HTML | Ready (replace placeholders) |
 | SEO files | `site/robots.txt`, `site/sitemap.xml`, `site/assets/og-image.png` | Sitemap + 1200 × 630 OG image | Ready (replace domain) |
 | Artwork source | `store/promo/promo.html`, `scripts/process-screenshots.py`, `scripts/render-assets.sh` | Crops/redacts real captures; renders promos + OG image | Optional |
@@ -69,7 +70,7 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 - [ ] **Public landing page** and **public privacy policy URL** (the `site/` folder deployed to HTTPS hosting).
 - [ ] **Support email** that you monitor.
 - [ ] Latest code committed; tests pass: `node --test tests/core.test.js`.
-- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.2.zip`.
+- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.3.zip`.
 
 ---
 
@@ -80,14 +81,15 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 1. Pick your domain and email, then replace the two placeholders that exist before publishing across `site/` (leave `YOUR_EXTENSION_ID` for Step 8):
    ```sh
    # Example for macOS. Edit the two values first, then verify with grep.
-   sed -i '' 's|https://your-domain.com|https://example.com|g; s|support@your-domain.com|you@example.com|g' site/index.html site/privacy.html site/robots.txt site/sitemap.xml
-   grep -rn "your-domain" site/
+   sed -i '' 's|https://your-domain.com|https://example.com|g; s|support@your-domain.com|you@example.com|g' site/index.html site/privacy.html site/feedback.html site/thank-you.html site/robots.txt site/sitemap.xml background.js popup.html
+   grep -rn "your-domain" site/ background.js popup.html
    ```
    `YOUR_EXTENSION_ID` stays until Step 8; the privacy policy URL and landing page URL are what the store needs now.
 2. Deploy the `site/` directory to any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, S3). No build step is required. See `site/README.md`.
 3. Verify in a private window:
    - `https://your-domain.com/` loads over HTTPS.
    - `https://your-domain.com/privacy.html` loads **without login** and has no `noindex`.
+   - `https://your-domain.com/feedback.html` and `https://your-domain.com/uninstall-feedback.html` load the Tally forms, and submitting each lands on `https://your-domain.com/thank-you.html`.
    - `https://your-domain.com/sitemap.xml` and `robots.txt` show the real domain.
    - Open Graph image loads: `https://your-domain.com/assets/og-image.png`.
 4. Optional but recommended: add the site to Google Search Console, submit `sitemap.xml`, and run the URL through the Rich Results Test (JSON-LD includes `SoftwareApplication` and `FAQPage`).
@@ -100,8 +102,8 @@ node --test tests/core.test.js
 ```
 
 - The script reads the version from `manifest.json` and writes `dist/meta-ads-post-id-finder-v<version>.zip`.
-- It includes only runtime files: `manifest.json`, `core.js`, `inject.js`, `content.js`, `styles.css`, `popup.html`, `popup.js`, and `icons/`. It excludes `tests/`, `site/`, `store/`, `scripts/`, and docs.
-- Confirm the listing from the script: 11 entries, `manifest.json` at the ZIP root (not inside a subfolder).
+- It includes only runtime files: `manifest.json`, `background.js`, `core.js`, `inject.js`, `content.js`, `styles.css`, `popup.html`, `popup.js`, and `icons/`. It excludes `tests/`, `site/`, `store/`, `scripts/`, and docs.
+- Confirm the listing from the script: 12 entries, `manifest.json` at the ZIP root (not inside a subfolder).
 - Smoke-test the unpacked extension locally before uploading:
   1. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, choose the repo root.
   2. Open Meta Ads Manager → Ads tab. Confirm the Post ID column appears and copies.
@@ -121,7 +123,7 @@ node --test tests/core.test.js
 ### Step 4: Create the item and upload the package
 
 1. Dashboard → **Items** → **+ New item**.
-2. Upload `dist/meta-ads-post-id-finder-v1.6.2.zip`.
+2. Upload `dist/meta-ads-post-id-finder-v1.6.3.zip`.
 3. Wait for the upload to process. The dashboard shows the item with a draft status and gives you a 32-character **item ID** in the URL (`.../detail/<ITEM_ID>/...`). Copy that ID; it becomes `YOUR_EXTENSION_ID`.
 4. If the dashboard shows errors (manifest, permissions, icon), fix and re-upload before filling the listing.
 
@@ -185,7 +187,7 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 4. Update the store listing **Support URL** / **Homepage URL** if your final URLs differ from the draft.
 5. Tag the release in git:
    ```sh
-   git tag v1.6.2
+   git tag v1.6.3
    git push --tags
    ```
    (Only push the tag if the repo is public and you want the release recorded.)
@@ -290,7 +292,7 @@ Content scripts run only on Meta Ads Manager pages (adsmanager.facebook.com and 
 Explanation (if a text box is shown):
 
 ```text
-All code (manifest.json, core.js, inject.js, content.js, popup.html, popup.js, styles.css, and icons) is bundled in the uploaded package. The extension does not load or execute any remote script, eval, or external resource.
+All code (manifest.json, background.js, core.js, inject.js, content.js, popup.html, popup.js, styles.css, and icons) is bundled in the uploaded package. The extension does not load or execute any remote script, eval, or external resource.
 ```
 
 ### 5.4 Data usage
@@ -299,7 +301,7 @@ All code (manifest.json, core.js, inject.js, content.js, popup.html, popup.js, s
 - If you prefer / the dashboard asks for an explanation of local handling, use:
 
 ```text
-Meta Ads Post ID Finder does not collect or transmit user data. It reads Meta Ads Manager's own page content and already-loaded responses locally in the browser only to find the Facebook Post ID for ads shown in the current Ads table. That data stays in memory for the open tab, is never sent off the device, is not stored persistently, and is never sold or shared.
+Meta Ads Post ID Finder does not collect or transmit user data. It reads Meta Ads Manager's own page content and already-loaded responses locally in the browser only to find the Facebook Post ID for ads shown in the current Ads table. That data stays in memory for the open tab, is never sent off the device, is not stored persistently, and is never sold or shared. Optional feedback and uninstall forms are regular pages on the project's website, embedded from Tally; they open only when the user clicks the feedback link or uninstalls the extension, and answers are submitted by the user directly to Tally, not by the extension.
 ```
 
 - Certifications: tick all:
@@ -350,9 +352,9 @@ https://your-domain.com/privacy.html
 ## 8. Quick checklist
 
 - [ ] Placeholders replaced in `site/` (domain, support email; store ID after approval)
-- [ ] `site/` deployed over HTTPS; landing page + `privacy.html` + `og-image.png` load in a private window
+- [ ] `site/` deployed over HTTPS; landing page + `privacy.html` + feedback/uninstall forms + `thank-you.html` + `og-image.png` load in a private window
 - [ ] `node --test tests/core.test.js` passes
-- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.6.2.zip`
+- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.6.3.zip`
 - [ ] Unpacked smoke test passed in Chrome on Meta Ads Manager
 - [ ] Developer account: $5 paid, email verified, 2FA on, identity/publisher verification complete
 - [ ] New item created and ZIP uploaded
@@ -363,4 +365,4 @@ https://your-domain.com/privacy.html
 - [ ] Submitted for review
 - [ ] Approved → store URL + item ID put into `site/` and redeployed
 - [ ] Live install test from the public listing passed
-- [ ] Git tag `v1.6.2` created
+- [ ] Git tag `v1.6.3` created
