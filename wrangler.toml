@@ -1,3 +1,6 @@
 name = "meta-ads-post-id-finder"
 compatibility_date = "2026-12-29"
-pages_build_output_dir = "site"
+
+# Static assets only (Workers Builds runs `npx wrangler deploy`).
+[assets]
+directory = "./site"

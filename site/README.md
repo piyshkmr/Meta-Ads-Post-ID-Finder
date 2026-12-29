@@ -46,36 +46,37 @@ grep -rn "YOUR_EXTENSION_ID" site/ background.js popup.html
 
 > The store link can only be filled in after the Chrome Web Store gives you the public item URL. Until then the CTA points to a placeholder URL. A common flow is: publish the site with the privacy policy URL first (the store listing asks for it), then submit the extension, then update the store URL and `YOUR_EXTENSION_ID` once the item is approved.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-There is no build step, so the build command is empty (or `exit 0`) and the output directory is `site`. Either method below works.
+The repo's `wrangler.toml` deploys `site/` as a Worker with static assets (Workers Builds). There is no build step.
 
 ### Option A: Git integration (auto-deploy on push)
 
 1. Push this repo to GitHub/GitLab.
-2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**, pick the repo.
+2. In the Cloudflare dashboard create a Worker connected to the repo (**Workers & Pages → Create → Connect to Git**).
 3. Set:
-   - **Framework preset:** `None`
    - **Build command:** leave empty (or `exit 0`)
-   - **Build output directory:** `site`
-   - **Root directory:** `/` (repo root)
-4. Click **Save and Deploy**. Cloudflare serves `site/index.html` at `/` and `site/privacy.html` at `/privacy`.
-5. Open the project → **Custom domains → Set up a custom domain** → enter `meta-ads-post-id-finder.piyushkumar.me`. If the domain's DNS is on Cloudflare, the CNAME record is added automatically; otherwise add the CNAME Cloudflare shows at your DNS provider.
+   - **Deploy command:** `npx wrangler deploy` (the default)
+   - **Root directory:** `/` (repo root, so `wrangler.toml` and `site/` are found)
+4. Click **Save and Deploy**. `wrangler.toml` points `[assets]` at `./site`, so Cloudflare serves `site/index.html` at `/` and `site/privacy.html` at `/privacy`.
+5. Open the Worker → **Settings → Domains & Routes → Add custom domain** → `meta-ads-post-id-finder.piyushkumar.me`. If the domain's DNS is on Cloudflare, the record is added automatically; otherwise add the CNAME Cloudflare shows at your DNS provider.
+
+If you are instead using a **Cloudflare Pages** project (which asks for a build output directory rather than a deploy command), set build command empty (or `exit 0`), build output directory `site`, and use `wrangler pages deploy` for CLI deploys instead of `wrangler deploy`.
 
 ### Option B: Direct upload from your machine (no Git)
 
 From the repo root:
 
 ```sh
-npx wrangler pages deploy site --project-name=meta-ads-post-id-finder
+npx wrangler deploy
 ```
 
-Or use `npx wrangler pages deploy` (it reads `wrangler.toml` in the repo root). The first run asks you to log in to Cloudflare and creates the project; later runs upload a new deployment. You can also drag the `site/` folder onto **Workers & Pages → Create → Pages → Upload assets** in the dashboard.
+This reads `wrangler.toml` and uploads `./site`. The first run asks you to log in to Cloudflare and creates the Worker; later runs upload a new deployment.
 
 ### After deploying
 
 1. `https://meta-ads-post-id-finder.piyushkumar.me/` loads over HTTPS, and `/privacy`, `/feedback`, `/uninstall-feedback` and `/thank-you` work. Old `*.html` URLs redirect to the clean URLs via `_redirects`.
-2. Under **Settings → Builds & deployments → Build configuration**, make sure **HTML handling** stays on the default (`auto-trailing-slash`) so `/privacy` maps to `privacy.html`.
+2. Clean URLs use Cloudflare's default static-asset HTML handling (`auto-trailing-slash`), so `/privacy` maps to `privacy.html`.
 3. Open `/feedback` and submit a test response; confirm it lands on `/thank-you`. Repeat for `/uninstall-feedback`.
 4. Submit `https://meta-ads-post-id-finder.piyushkumar.me/sitemap.xml` in Google Search Console.
 5. Check the canonical and Open Graph URLs point to your real domain.
