@@ -1,6 +1,6 @@
 # Publish Meta Ads Post ID Finder to the Chrome Web Store
 
-Everything needed for the first public release (v1.6.5) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
+Everything needed for the first public release (v1.0) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
 
 > **Configured values**
 >
@@ -21,7 +21,7 @@ Everything needed for the first public release (v1.6.5) in one place: checklist,
 
 | Asset | Path | Spec | Status |
 | --- | --- | --- | --- |
-| Extension upload package | `dist/meta-ads-post-id-finder-v1.6.5.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
+| Extension upload package | `dist/meta-ads-post-id-finder-v1.0.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
 | Store icon | `store/icon-128.png` | 128 × 128 PNG | Ready |
 | Screenshot 1 | `store/screenshots/01-post-id-column.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Screenshot 2 | `store/screenshots/02-one-click-copy.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
@@ -73,7 +73,7 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 - [ ] **Public landing page** and **public privacy policy URL** (the `site/` folder deployed to HTTPS hosting).
 - [ ] **Support email** that you monitor.
 - [ ] Latest code committed; tests pass: `node --test tests/core.test.js`.
-- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.5.zip`.
+- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.0.zip`.
 
 ---
 
@@ -123,7 +123,7 @@ node --test tests/core.test.js
 ### Step 4: Create the item and upload the package
 
 1. Dashboard → **Items** → **+ New item**.
-2. Upload `dist/meta-ads-post-id-finder-v1.6.5.zip`.
+2. Upload `dist/meta-ads-post-id-finder-v1.0.zip`.
 3. Wait for the upload to process. The dashboard shows the item with a draft status and gives you a 32-character **item ID** in the URL (`.../detail/<ITEM_ID>/...`). Copy that ID; it becomes `YOUR_EXTENSION_ID`.
 4. If the dashboard shows errors (manifest, permissions, icon), fix and re-upload before filling the listing.
 
@@ -187,7 +187,7 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 4. Update the store listing **Support URL** / **Homepage URL** if your final URLs differ from the draft.
 5. Tag the release in git:
    ```sh
-   git tag v1.6.5
+   git tag v1.0
    git push --tags
    ```
    (Only push the tag if the repo is public and you want the release recorded.)
@@ -318,10 +318,10 @@ https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 
 ---
 
-## 6. Step 9: Future updates (v1.6.5 and beyond)
+## 6. Step 9: Future updates (v1.0 and beyond)
 
 1. Make code changes and add/update tests in `tests/core.test.js`.
-2. Bump `version` in `manifest.json` (must be greater than the published version, e.g. `1.6.3`). Follow `AGENTS.md` for extension changes.
+2. Bump `version` in `manifest.json` (must be greater than the published version, e.g. `1.1`). Follow `AGENTS.md` for extension changes.
 3. Run:
    ```sh
    node --test tests/core.test.js
@@ -354,7 +354,7 @@ https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 - [ ] Placeholders replaced in `site/` (domain, support email; store ID after approval)
 - [ ] `site/` deployed over HTTPS; landing page + `privacy.html` + feedback/uninstall forms + `thank-you.html` + `og-image.png` load in a private window
 - [ ] `node --test tests/core.test.js` passes
-- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.6.5.zip`
+- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.0.zip`
 - [ ] Unpacked smoke test passed in Chrome on Meta Ads Manager
 - [ ] Developer account: $5 paid, email verified, 2FA on, identity/publisher verification complete
 - [ ] New item created and ZIP uploaded
@@ -365,4 +365,4 @@ https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 - [ ] Submitted for review
 - [ ] Approved → store URL + item ID put into `site/` and redeployed
 - [ ] Live install test from the public listing passed
-- [ ] Git tag `v1.6.5` created
+- [ ] Git tag `v1.0` created
