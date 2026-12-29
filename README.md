@@ -21,7 +21,7 @@ The extension keeps all ad data in your browser and sends nothing. The optional 
 
 - **Step-by-step Chrome Web Store guide + copy-paste listing:** `store/PUBLISHING.md`
 - **Upload package:** `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.0.zip` (runtime files only)
-- **Landing page:** `site/index.html` (static, SEO meta + Open Graph + JSON-LD; deploy notes in `site/README.md`)
+- **Landing page:** `site/` (static, SEO meta + Open Graph + JSON-LD; clean URLs like `/privacy`, `/feedback`; Cloudflare Pages deploy notes in `site/README.md`)
 - **Feedback forms:** `site/feedback.html` (linked from the popup) and `site/uninstall-feedback.html` (opened after uninstall), both embedded from Tally and redirecting to `site/thank-you.html` on submission
 - **Privacy policy:** `site/privacy.html`
 - **Store assets:** `store/screenshots/` (3 × 1280×800 PNG cropped/redacted from real captures), `store/promo/` (small tile + marquee), `store/icon-128.png`

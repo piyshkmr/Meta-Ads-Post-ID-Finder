@@ -1,0 +1,7 @@
+# Cloudflare Pages clean URLs: keep old .html links working (including
+# extension builds already installed that still open /feedback.html etc.).
+/index.html / 301
+/privacy.html /privacy 301
+/feedback.html /feedback 301
+/uninstall-feedback.html /uninstall-feedback 301
+/thank-you.html /thank-you 301

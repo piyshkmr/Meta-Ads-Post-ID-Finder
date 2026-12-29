@@ -6,6 +6,6 @@ window.addEventListener('message', event => {
   if (!TALLY_ORIGINS.has(event.origin)) return;
   const data = event.data;
   if (typeof data === 'string' && data.includes('Tally.FormSubmitted')) {
-    window.location.replace('thank-you.html');
+    window.location.replace('/thank-you');
   }
 });
