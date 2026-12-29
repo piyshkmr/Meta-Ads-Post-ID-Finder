@@ -136,7 +136,7 @@ Use the values below. Copy-paste blocks are provided so you do not have to retyp
 | Product name | `Meta Ads Post ID Finder` |
 | Summary (short description, max 132 chars) | See Section 4.1 below |
 | Description (max 16,000 chars) | See Section 4.2 below |
-| Category | `Productivity` (under Work) |
+| Category | `Productivity` → subcategory `Tools` |
 | Language | `English (United States)` |
 | Store icon | Upload `store/icon-128.png` if the dashboard asks |
 | Screenshots | Upload the 3 files from `store/screenshots/` in numbered order |
@@ -246,7 +246,7 @@ Privacy policy: https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 
 | Field | Value |
 | --- | --- |
-| Category | Productivity |
+| Category | Productivity → Tools |
 | Language | English (United States) |
 | Official URL / Homepage | `https://meta-ads-post-id-finder.piyushkumar.me/` |
 | Support URL | `https://meta-ads-post-id-finder.piyushkumar.me/#faq` |
