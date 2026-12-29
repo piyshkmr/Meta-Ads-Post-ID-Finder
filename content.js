@@ -63,7 +63,13 @@
       .filter(el => el.offsetWidth >= cell.offsetWidth - 2 && el.offsetHeight >= cell.offsetHeight - 2).reverse();
     for (let el = cell.parentElement; el && el !== table; el = el.parentElement) layers.push(el);
     const styles = layers.map(el => getComputedStyle(el));
-    const background = styles.find(s => !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor))?.backgroundColor || '#fff';
+    const raw = styles.find(s => !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor))?.backgroundColor || '#fff';
+    const rgba = raw.match(/^rgba?\(([^)]+)\)$/);
+    let background = raw;
+    if (rgba) {
+      const [r, g, b, a = 1] = rgba[1].split(',').map(Number);
+      if (a < 1) background = `rgb(${Math.round(r * a + 255 * (1 - a))}, ${Math.round(g * a + 255 * (1 - a))}, ${Math.round(b * a + 255 * (1 - a))})`;
+    }
     const edge = side => {
       const s = styles.find(s => parseFloat(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== 'none');
       return s ? `${s[`border${side}Width`]} ${s[`border${side}Style`]} ${s[`border${side}Color`]}` : '';
@@ -75,7 +81,7 @@
   }
 
   // Meta's horizontally scrolling strips (header, each row, footer) all share the header strip's width.
-  // Post ID goes at the start of each one, so it scrolls away like any other column.
+  // Post ID stays pinned at the left edge of the scrolling viewport while Meta's cells scroll under it.
   function sync() {
     const head = document.querySelector(NAME_HEAD), headRow = head?.closest('[role="row"]');
     const table = headRow?.closest('[role="table"]');
@@ -99,7 +105,8 @@
       let col = pane.querySelector(':scope > .postid-col');
       if (!col) { col = document.createElement('div'); pane.appendChild(col); }
       if (!pane.dataset.postidPane) pane.dataset.postidPane = '1';
-      const vars = { '--postid-shift': `${shift}px`, '--postid-w': `${width}px` };
+      // Cancel this strip's horizontal transform so the column stays pinned to the viewport.
+      const vars = { '--postid-shift': `${shift}px`, '--postid-x': `${offset(pane)}px`, '--postid-w': `${width}px` };
       for (const [k, v] of Object.entries(vars))
         if (pane.style.getPropertyValue(k) !== v) pane.style.setProperty(k, v);
       const id = adIdOf(pane), header = pane === strip;

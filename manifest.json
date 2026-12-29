@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meta Ads Post ID Finder",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "Shows each ad's Facebook Post ID in the Ads table, with one-click copy.",
   "permissions": [
     "clipboardWrite",

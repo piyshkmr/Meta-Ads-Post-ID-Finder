@@ -30,7 +30,7 @@ network / embedded JSON → `core.extract` → records `{adId, creativeId, effec
 - Scrolling strips: divs with inline `transform: translate(-Xpx, ...)` and the same inline `width` as the header's scrolling strip. The header strip's parent width is the viewport.
 
 ## Layout
-Post ID is the first item of every scrolling strip, fixed width (210px, 340px full), not resizable. Cells are pushed by `--postid-shift = width * (1 - x / maxScroll)`, so the last column stays reachable. Never put it in the frozen Ad column or style that column: Meta's resizer must work normally. Header and footer are plain white. `paint` copies background and borders from the neighbouring Meta cell (stripes, hover, header line); never hardcode row colours.
+Post ID is a pinned, opaque overlay at the left edge of every scrolling strip, fixed width (210px, 340px full), not resizable. Its `--postid-x` cancels each strip's translate so it stays over the scrolling viewport. Meta's cells are pushed by `--postid-shift = width * (1 - x / maxScroll)`, so the last column stays reachable; the opaque pinned column hides cells Meta culls at the left edge. Never put it in the frozen Ad column or style that column: Meta's resizer must work normally. Header and footer are plain white. `paint` copies opaque background and borders from the neighbouring Meta cell (stripes, hover, header line); never hardcode row colours.
 
 ## Making changes
 - No IDs: popup "Captured in total" zero means response keys changed (`adIdOf` in core.js). No column: surfaces or strip structure changed (`sync` in content.js).

@@ -8,7 +8,7 @@ A Chrome MV3 extension for Meta Ads Manager. Shows each ad's Facebook Post ID in
 3. Reload Ads Manager and open the Ads tab.
 
 ## Use it
-- Post ID column: sits after Ad and scrolls with the other columns. Click to copy. Resize the Ad column as usual.
+- Post ID column: sits after Ad, stays pinned while other columns scroll under it. Click to copy. Resize the Ad column as usual.
 - Look up: rechecks captured data. It never guesses. If it fails, open the ad's Preview (this may load its data) and click again. It does not click through Preview/Share for you.
 - Popup: hide the column, switch between post ID and full `PAGEID_POSTID`, see live counts, copy debug info, and open the feedback form on the website.
 
