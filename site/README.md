@@ -32,19 +32,15 @@ Both forms redirect to `/thank-you` when Tally sends its `Tally.FormSubmitted` p
 
 ## Before you deploy
 
-The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`) and support email (`piyushkumar2198@gmail.com`) are already configured. Only the store placeholder remains:
+The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`), support email (`piyushkumar2198@gmail.com`), and Chrome Web Store item ID (`cnedheioghllbknkbcpdlmcmionifnci`) are already configured. Every store link points to:
 
-| Placeholder | Replace with | Where |
-| --- | --- | --- |
-| `YOUR_EXTENSION_ID` | The 32-character ID from your Chrome Web Store item URL | `index.html`, `privacy.html`, `thank-you.html` |
+`https://chromewebstore.google.com/detail/cnedheioghllbknkbcpdlmcmionifnci`
 
 Check nothing was missed:
 
 ```sh
 grep -rn "YOUR_EXTENSION_ID" site/ background.js popup.html
 ```
-
-> The store link can only be filled in after the Chrome Web Store gives you the public item URL. Until then the CTA points to a placeholder URL. A common flow is: publish the site with the privacy policy URL first (the store listing asks for it), then submit the extension, then update the store URL and `YOUR_EXTENSION_ID` once the item is approved.
 
 ## Deploy to Cloudflare
 

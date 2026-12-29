@@ -6,14 +6,10 @@ Everything needed for the first public release (v1.0) in one place: checklist, c
 >
 > - Live site origin: `https://meta-ads-post-id-finder.piyushkumar.me`
 > - Support email: `piyushkumar2198@gmail.com`
+> - Chrome Web Store item ID: `cnedheioghllbknkbcpdlmcmionifnci`
+> - Chrome Web Store listing: `https://chromewebstore.google.com/detail/cnedheioghllbknkbcpdlmcmionifnci`
 >
-> **Remaining placeholder**
->
-> | Placeholder | Replace with | Found in |
-> | --- | --- | --- |
-> | `YOUR_EXTENSION_ID` | The 32-character item ID from the Chrome Web Store dashboard URL | `site/index.html`, `site/privacy.html`, `site/thank-you.html` |
->
-> `YOUR_EXTENSION_ID` and the public store URL only exist after you create the item in Step 4. Deploy the landing page and privacy policy first (the store listing asks for their URLs), then fill the store URL in after approval.
+> The store item ID is configured in every link across `site/index.html`, `site/privacy.html`, and `site/thank-you.html`. JSON-LD `installUrl`/`downloadUrl` and every “Add to Chrome” button point to the live listing.
 
 ---
 
@@ -28,9 +24,9 @@ Everything needed for the first public release (v1.0) in one place: checklist, c
 | Screenshot 3 | `store/screenshots/03-popup-live-counts.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Small promo tile | `store/promo/small-promo-tile-440x280.png` | 440 × 280, 24-bit PNG, no alpha | Ready |
 | Marquee promo tile (optional) | `store/promo/marquee-1400x560.png` | 1400 × 560, 24-bit PNG, no alpha | Ready |
-| Landing page | `site/index.html` + `site/styles.css` + `site/assets/` | Static HTML/CSS, no build step | Ready (YOUR_EXTENSION_ID pending) |
+| Landing page | `site/index.html` + `site/styles.css` + `site/assets/` | Static HTML/CSS, no build step | Ready |
 | Feedback forms | `site/feedback.html`, `site/uninstall-feedback.html`, `site/forms.js`, `site/thank-you.html` | Static HTML + Tally embeds; both redirect to the thank-you page | Ready |
-| Privacy policy | `site/privacy.html` | Static HTML | Ready (YOUR_EXTENSION_ID pending) |
+| Privacy policy | `site/privacy.html` | Static HTML | Ready |
 | SEO files | `site/robots.txt`, `site/sitemap.xml`, `site/assets/og-image.png` | Sitemap + 1200 × 630 OG image | Ready |
 | Artwork source | `store/promo/promo.html`, `scripts/process-screenshots.py`, `scripts/render-assets.sh` | Crops/redacts real captures; renders promos + OG image | Optional |
 
@@ -81,9 +77,9 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 
 ### Step 1: Finalize and deploy the website
 
-1. The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`) and support email (`piyushkumar2198@gmail.com`) are already configured across `site/`, `popup.html`, and `background.js`. Leave `YOUR_EXTENSION_ID` for Step 8; verify with:
+1. The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`), support email (`piyushkumar2198@gmail.com`), and Chrome Web Store item ID (`cnedheioghllbknkbcpdlmcmionifnci`) are already configured across `site/`, `popup.html`, and `background.js`. Verify no placeholders remain:
    ```sh
-   grep -rn "YOUR_EXTENSION_ID" site/
+   grep -rn "YOUR_EXTENSION_ID" site/ background.js popup.html
    ```
 2. Deploy the `site/` directory to any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, S3). No build step is required. See `site/README.md`.
 3. Verify in a private window:
@@ -124,7 +120,7 @@ node --test tests/core.test.js
 
 1. Dashboard → **Items** → **+ New item**.
 2. Upload `dist/meta-ads-post-id-finder-v1.0.zip`.
-3. Wait for the upload to process. The dashboard shows the item with a draft status and gives you a 32-character **item ID** in the URL (`.../detail/<ITEM_ID>/...`). Copy that ID; it becomes `YOUR_EXTENSION_ID`.
+3. Wait for the upload to process. The dashboard shows the item with a draft status and gives you a 32-character **item ID** in the URL (`.../detail/<ITEM_ID>/...`). Copy that ID; it is configured as the store item ID in `site/` (`cnedheioghllbknkbcpdlmcmionifnci`).
 4. If the dashboard shows errors (manifest, permissions, icon), fix and re-upload before filling the listing.
 
 ### Step 5: Store listing tab
@@ -175,9 +171,9 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 
 ### Step 8: After approval, go live
 
-1. The item status becomes **Published**. Open the public listing (the dashboard links to it) and copy the full store URL, which looks like:
-   `https://chromewebstore.google.com/detail/meta-ads-post-id-finder/YOUR_EXTENSION_ID`
-2. Replace every remaining `YOUR_EXTENSION_ID` in `site/index.html`, `site/privacy.html`, and `site/thank-you.html` with the real ID, then redeploy `site/`. Verify every “Add to Chrome” button opens the live listing.
+1. The item status becomes **Published**. The public listing is:
+   `https://chromewebstore.google.com/detail/cnedheioghllbknkbcpdlmcmionifnci`
+2. Confirm every store link in `site/index.html`, `site/privacy.html`, and `site/thank-you.html` uses the real ID, then redeploy `site/`. Verify every “Add to Chrome” button opens the live listing.
 3. Test the live listing:
    - Open the store listing in a private Chrome window and click **Add to Chrome**.
    - Open Meta Ads Manager → Ads tab in a fresh profile; confirm the column appears.
@@ -345,7 +341,7 @@ https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 | Rejected: “Screenshots misleading / do not match functionality” | Screenshots from a different UI or showing features that do not exist | Use the 3 screenshots in `store/screenshots/` as-is, or capture new ones from the actual extension. Keep the listed order. |
 | Rejected: trademark / impersonation concern | “Meta” in the name could be read as official | The listing includes a non-affiliation disclaimer and the icon is not Meta's logo. If review still objects, respond in the appeal / resubmit with the name “Post ID Finder for Meta Ads Manager” consistently in `manifest.json`, listing, and landing page. |
 | Verification delayed | Google account has no 2FA or identity verification unfinished | Complete 2FA and publisher/identity verification in the dashboard **Account** area. |
-| Can't find the item URL | Item is still in draft or pending review | Only published items get a public URL. The item ID in the dashboard URL is enough to fill `YOUR_EXTENSION_ID` after approval. |
+| Can't find the item URL | Item is still in draft or pending review | Only published items get a public URL. The item ID in the dashboard URL is enough to configure the store links after approval (`cnedheioghllbknkbcpdlmcmionifnci` is already set). |
 
 ---
 

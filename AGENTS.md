@@ -34,7 +34,7 @@ Post ID is a pinned, opaque overlay at the left edge of every scrolling viewport
 
 ## Making changes
 - No IDs: popup "Captured in total" zero means response keys changed (`adIdOf` in core.js). No column: surfaces or strip structure changed (`sync` in content.js).
-- Feedback/uninstall pages: origin `https://meta-ads-post-id-finder.piyushkumar.me` is set in `background.js`, `popup.html`, and `site/`; only `YOUR_EXTENSION_ID` remains in `site/`. Tally form submit -> `forms.js` -> `/thank-you`. Public URLs are extensionless (`/privacy`, `/feedback`, `/uninstall-feedback`, `/thank-you`); keep `.html` files and `site/_redirects` together for Cloudflare Pages.
+- Feedback/uninstall pages: origin `https://meta-ads-post-id-finder.piyushkumar.me` is set in `background.js`, `popup.html`, and `site/`; Chrome Web Store item ID `cnedheioghllbknkbcpdlmcmionifnci` is set in `site/`. Tally form submit -> `forms.js` -> `/thank-you`. Public URLs are extensionless (`/privacy`, `/feedback`, `/uninstall-feedback`, `/thank-you`); keep `.html` files and `site/_redirects` together for Cloudflare Pages.
 - Type: 14px, header bold. Add a test for parser changes; bump the version.
 
 ## Manual check
