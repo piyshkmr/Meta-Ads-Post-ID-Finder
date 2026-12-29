@@ -4,6 +4,8 @@
   const core = window.__PostIdCore, store = core.createStore();
   const settings = { enabled: true, full: false };
   const htmlStories = new Set(), seenScripts = new WeakSet(), flashing = new WeakMap();
+  const lastX = new WeakMap(), lastTransform = new WeakMap(), hostReady = new WeakSet();
+  let paintDirty = true, tableEl = null, cached = null;
   // The Ad name header cell: our anchor for finding Meta's table.
   const NAME_HEAD = '[data-surface="/am/table/table_cell:forObjectType(name,ADGROUP)"]';
   const ICON = {
@@ -11,10 +13,16 @@
     done: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg>'
   };
   let timer = null;
+  const offsetOf = el => Math.abs(parseFloat(el.style.transform.match(/translate(?:3d|X)?\((-?[\d.]+)px/)?.[1]) || 0);
+  // Rounding avoids changing Meta's cell margins on every scroll frame (each change relayouts the table).
+  const shiftFor = (width, strip) => {
+    const max = parseFloat(strip.style.width) - parseFloat(strip.parentElement.style.width);
+    return Math.round(max > 0 ? width * Math.max(0, 1 - offsetOf(strip) / max) : width);
+  };
 
   // Records captured by inject.js.
   addEventListener('message', e => {
-    if (e.source !== window || e.data?.source !== 'postid-inject') return;
+    if (!settings.enabled || e.source !== window || e.data?.source !== 'postid-inject') return;
     if (!Array.isArray(e.data.records)) return;
     e.data.records.filter(core.isValidRecord).forEach(r => store.add(r));
     schedule();
@@ -74,7 +82,7 @@
       const s = styles.find(s => parseFloat(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== 'none');
       return s ? `${s[`border${side}Width`]} ${s[`border${side}Style`]} ${s[`border${side}Color`]}` : '';
     };
-    const look = [background, edge('Top'), edge('Bottom') || (header ? '1px solid #ced0d4' : '')];
+    const look = [background, edge('Top'), edge('Bottom') || (header ? '1px solid #ced0d4' : ''), header ? 'h' : 'r'];
     if (col.dataset.look === look.join('|')) return;
     col.dataset.look = look.join('|');
     Object.assign(col.style, { backgroundColor: look[0], borderTop: look[1], borderBottom: look[2] });
@@ -85,36 +93,80 @@
   function sync() {
     const head = document.querySelector(NAME_HEAD), headRow = head?.closest('[role="row"]');
     const table = headRow?.closest('[role="table"]');
-    if (!table) return;
+    tableEl = table || null;
+    if (!table) { cached = null; return; }
     const strip = [...headRow.querySelectorAll(':scope > div > div[style*="transform"]')].find(el => !el.contains(head));
-    if (!strip) return;
+    if (!strip) { cached = null; return; }
     if (!settings.enabled) {
+      cached = null;
       table.querySelectorAll('.postid-col').forEach(el => el.remove());
-      table.querySelectorAll('[data-postid-pane]').forEach(el => delete el.dataset.postidPane);
+      table.querySelectorAll('[data-postid-pane]').forEach(el => {
+        delete el.dataset.postidPane;
+        for (const k of ['--postid-shift', '--postid-x', '--postid-w']) el.style.removeProperty(k);
+      });
+      table.querySelectorAll('[data-postid-host]').forEach(el => {
+        delete el.dataset.postidHost;
+        if (el.style.position === 'relative') el.style.removeProperty('position');
+        hostReady.delete(el);
+      });
       return;
     }
     const width = settings.full ? 340 : 210;
-    const offset = el => Math.abs(parseFloat(el.style.transform.match(/translate(?:3d|X)?\((-?[\d.]+)px/)?.[1]) || 0);
-    const max = parseFloat(strip.style.width) - parseFloat(strip.parentElement.style.width);
     // Meta's scroll range doesn't know about our column, so the extra space closes up gradually
     // as you scroll. That keeps the last column reachable.
-    const shift = max > 0 ? width * Math.max(0, 1 - offset(strip) / max) : width;
+    const shift = `${shiftFor(width, strip)}px`;
+    const wv = `${width}px`;
+    const repaint = paintDirty;
+    const entries = [];
 
     for (const pane of table.querySelectorAll('div[style*="transform"]')) {
       if (pane.style.width !== strip.style.width) continue;
-      let col = pane.querySelector(':scope > .postid-col');
-      if (!col) { col = document.createElement('div'); pane.appendChild(col); }
+      const host = pane.parentElement;
+      if (!host) continue;
+      // The column lives beside the transformed strip, in the non-scrolling viewport wrapper.
+      if (!hostReady.has(host)) {
+        hostReady.add(host);
+        if (getComputedStyle(host).position === 'static') {
+          host.style.position = 'relative';
+          host.dataset.postidHost = '1';
+        }
+      }
+      let col = host.querySelector(':scope > .postid-col');
+      const fresh = !col;
+      if (fresh) { col = document.createElement('div'); host.appendChild(col); }
       if (!pane.dataset.postidPane) pane.dataset.postidPane = '1';
-      // Cancel this strip's horizontal transform so the column stays pinned to the viewport.
-      const vars = { '--postid-shift': `${shift}px`, '--postid-x': `${offset(pane)}px`, '--postid-w': `${width}px` };
-      for (const [k, v] of Object.entries(vars))
-        if (pane.style.getPropertyValue(k) !== v) pane.style.setProperty(k, v);
+      if (pane.style.getPropertyValue('--postid-shift') !== shift) pane.style.setProperty('--postid-shift', shift);
+      if (col.style.getPropertyValue('--postid-w') !== wv) col.style.setProperty('--postid-w', wv);
+      lastX.set(pane, offsetOf(pane));
+      lastTransform.set(pane, pane.style.transform);
+      entries.push({ pane, col });
       const id = adIdOf(pane), header = pane === strip;
-      write(col, 'className', `postid-col${header ? ' postid-head' : id ? '' : ' postid-foot'}`);
-      paint(col, pane, table, header);
+      const cls = `postid-col${header ? ' postid-head' : id ? '' : ' postid-foot'}`;
+      const clsChanged = col.className !== cls;
+      write(col, 'className', cls);
+      if (repaint || fresh || clsChanged) paint(col, pane, table, header);
       if (header) write(col, 'textContent', 'Post ID');
       else if (id) fill(col, id);
       else write(col, 'textContent', '');
+    }
+    cached = { table, strip, entries };
+    paintDirty = false;
+  }
+
+  // Scroll frames only update the quantised cell shift; the pinned column itself never moves.
+  function updatePositions() {
+    const c = cached;
+    if (!c || !c.table.isConnected || !c.strip.isConnected) { schedule(0); return; }
+    const width = settings.full ? 340 : 210;
+    const shift = `${shiftFor(width, c.strip)}px`;
+    const wv = `${width}px`;
+    const inlineX = offsetOf(c.strip);
+    for (const { pane, col } of c.entries) {
+      if (!pane.isConnected || !col.isConnected) { schedule(0); return; }
+      if (pane.style.getPropertyValue('--postid-shift') !== shift) pane.style.setProperty('--postid-shift', shift);
+      if (col.style.getPropertyValue('--postid-w') !== wv) col.style.setProperty('--postid-w', wv);
+      lastX.set(pane, inlineX);
+      lastTransform.set(pane, pane.style.transform);
     }
   }
 
@@ -141,13 +193,29 @@
   }
 
   // Throttled rescan, triggered by DOM changes, settings and a slow fallback timer.
-  function scan() { timer = null; readScripts(); sync(); }
+  function scan() {
+    timer = null;
+    if (!settings.enabled) { sync(); return; }
+    readScripts();
+    sync();
+  }
   function schedule(delay = 150) {
     if (delay === 0) { clearTimeout(timer); return scan(); }
     timer ??= setTimeout(scan, delay);
   }
-  chrome.storage.sync.get(settings, s => { Object.assign(settings, s); schedule(); });
-  chrome.storage.onChanged.addListener(c => { for (const k in c) settings[k] = c[k].newValue; schedule(); });
+  const notifyInject = () => window.postMessage({ source: 'postid-config', enabled: !!settings.enabled }, location.origin);
+  function updateSettings(s) {
+    for (const k of ['enabled', 'full']) if (k in s) settings[k] = s[k];
+    notifyInject();
+    paintDirty = true;
+    schedule();
+  }
+  chrome.storage.sync.get(settings, updateSettings);
+  chrome.storage.onChanged.addListener(c => {
+    const s = {};
+    for (const k of ['enabled', 'full']) if (k in c) s[k] = c[k].newValue;
+    if (Object.keys(s).length) updateSettings(s);
+  });
   // Diagnostics for the popup.
   chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     if (msg !== 'stats') return;
@@ -162,11 +230,55 @@
   });
   // Style changes are Meta scrolling: follow immediately (before paint). Other changes are throttled.
   new MutationObserver(records => {
-    if (records.some(r => r.attributeName === 'style' && r.target.style.transform)) sync();
-    schedule();
+    if (!settings.enabled) return;
+    let fast = false, slow = false, rebuild = false;
+    for (const r of records) {
+      const t = r.target;
+      if (t.nodeType === 1 && t.closest?.('.postid-col')) continue;
+      if (r.type === 'childList' && r.removedNodes.length) {
+        for (const n of r.removedNodes)
+          if (n.nodeType === 1 && n.classList.contains('postid-col')) { rebuild = true; break; }
+      }
+      if (r.type === 'attribute' && r.attributeName === 'style' && t.dataset?.postidPane && t.style.transform) {
+        // Ignore our own CSS variable writes; only a real transform change matters.
+        if (t.style.transform !== lastTransform.get(t)) {
+          const x = offsetOf(t);
+          if (x !== lastX.get(t)) fast = true;
+          else slow = true; // e.g. vertical reposition of a recycled row
+          lastX.set(t, x);
+          lastTransform.set(t, t.style.transform);
+        }
+        continue;
+      }
+      if (tableEl && tableEl.isConnected && !tableEl.contains(t)) continue;
+      if (r.type === 'childList' && r.removedNodes.length === 0 && r.addedNodes.length) {
+        let ownOnly = true;
+        for (const n of r.addedNodes)
+          if (!(n.nodeType === 1 && n.classList.contains('postid-col'))) { ownOnly = false; break; }
+        if (ownOnly) continue;
+      }
+      slow = true;
+    }
+    if (rebuild) {
+      paintDirty = true;
+      sync();
+    } else if (slow) {
+      paintDirty = true;
+      if (fast) sync();
+      else schedule();
+    } else if (fast) updatePositions();
   }).observe(document.documentElement,
     { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface', 'style', 'class'] });
-  document.addEventListener('mouseover', () => schedule()); // row hover colour
-  setInterval(schedule, 1500);
+  const hoverChanged = e => { // row hover colour
+    if (!settings.enabled || !tableEl) return;
+    if (tableEl.contains(e.target) || (e.relatedTarget && tableEl.contains(e.relatedTarget))) {
+      paintDirty = true;
+      schedule();
+    }
+  };
+  document.addEventListener('mouseover', hoverChanged, { passive: true });
+  document.addEventListener('mouseout', hoverChanged, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && settings.enabled) schedule(); });
+  setInterval(() => { if (settings.enabled && !document.hidden) schedule(); }, 1500);
   window.postMessage({ source: 'postid-ready' }, location.origin);
 })();

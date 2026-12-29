@@ -34,5 +34,16 @@ test('formats', () => {
 test('rejects malformed records from the page', () => {
   const { isValidRecord } = require('../core.js');
   assert.ok(isValidRecord({ adId: A, effectiveObjectStoryId: S }));
-  for (const bad of [null, {}, { adId: '<img>' }, { adId: A, objectStoryId: 'x' }]) assert.equal(isValidRecord(bad), false);
+  for (const bad of [null, {}, { adId: '<img>' }, { adId: A, objectStoryId: 'x' },
+    { adId: Number(A), objectStoryId: S }, { adId: A, effectiveObjectStoryId: Number(S.split('_')[1]) }])
+    assert.equal(isValidRecord(bad), false);
+});
+test('conflicting creative joins give no match', () => {
+  const { createStore } = require('../core.js');
+  const s = createStore();
+  s.add({ adId: A, creativeId: '23800000000001' });
+  s.add({ adId: A, creativeId: '23800000000002' });
+  s.add({ creativeId: '23800000000001', effectiveObjectStoryId: S });
+  s.add({ creativeId: '23800000000002', effectiveObjectStoryId: T });
+  assert.equal(s.storyFor(A), null);
 });

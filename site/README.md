@@ -24,30 +24,21 @@ The form pages are `noindex` and intentionally left out of `sitemap.xml`. They l
 - Uninstall feedback: `https://tally.so/r/gb4BdO`
 
 Both forms redirect to `thank-you.html` when Tally sends its `Tally.FormSubmitted` postMessage (`forms.js`), so no Tally redirect setting is required. The extension itself opens:
-- `https://your-domain.com/feedback.html` from the popup (edit in `../popup.html`)
-- `https://your-domain.com/uninstall-feedback.html` after uninstall (edit in `../background.js`)
+- `https://meta-ads-post-id-finder.piyushkumar.me/feedback.html` from the popup (edit in `../popup.html`)
+- `https://meta-ads-post-id-finder.piyushkumar.me/uninstall-feedback.html` after uninstall (edit in `../background.js`)
 
 ## Before you deploy
 
-Replace these placeholders in `site/`:
+The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`) and support email (`piyushkumar2198@gmail.com`) are already configured. Only the store placeholder remains:
 
 | Placeholder | Replace with | Where |
 | --- | --- | --- |
-| `https://your-domain.com` | Your real site URL (no trailing slash) | `index.html`, `privacy.html`, `feedback.html`, `thank-you.html`, `robots.txt`, `sitemap.xml`, and `../background.js`, `../popup.html` |
 | `YOUR_EXTENSION_ID` | The 32-character ID from your Chrome Web Store item URL | `index.html`, `privacy.html`, `thank-you.html` |
-| `support@your-domain.com` | A support email you monitor | `index.html`, `privacy.html` |
-
-Quick replace from the repo root (edit values first):
-
-```sh
-# macOS sed
-sed -i '' 's|https://your-domain.com|https://example.com|g; s|YOUR_EXTENSION_ID|abcdefghijklmnopabcdefghijklmnop|g; s|support@your-domain.com|you@example.com|g' site/index.html site/privacy.html site/feedback.html site/thank-you.html site/robots.txt site/sitemap.xml background.js popup.html
-```
 
 Check nothing was missed:
 
 ```sh
-grep -rn "your-domain\|YOUR_EXTENSION_ID" site/ background.js popup.html
+grep -rn "YOUR_EXTENSION_ID" site/ background.js popup.html
 ```
 
 > The store link can only be filled in after the Chrome Web Store gives you the public item URL. Until then the CTA points to a placeholder URL. A common flow is: publish the site with the privacy policy URL first (the store listing asks for it), then submit the extension, then update the store URL and `YOUR_EXTENSION_ID` once the item is approved.
@@ -62,9 +53,9 @@ Any static hosting works because there is no build step:
 
 After deploying:
 
-1. `https://your-domain.com/` loads over HTTPS, and `privacy.html`, `feedback.html`, `uninstall-feedback.html` and `thank-you.html` work.
+1. `https://meta-ads-post-id-finder.piyushkumar.me/` loads over HTTPS, and `privacy.html`, `feedback.html`, `uninstall-feedback.html` and `thank-you.html` work.
 2. Open `feedback.html` and submit a test response; confirm it lands on `thank-you.html`. Repeat for `uninstall-feedback.html`.
-3. Submit `https://your-domain.com/sitemap.xml` in Google Search Console.
+3. Submit `https://meta-ads-post-id-finder.piyushkumar.me/sitemap.xml` in Google Search Console.
 4. Check the canonical and Open Graph URLs point to your real domain.
 5. Check `robots.txt` points to the real sitemap URL.
 6. Validate structured data with Google's Rich Results Test (SoftwareApplication + FAQPage).

@@ -8,6 +8,7 @@ chrome.storage.sync.get({ enabled: true, full: false }, s => {
   }
 });
 chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+  if (!tab || tab.id == null) return $('stats').textContent = 'Open Ads Manager, or reload that tab.';
   chrome.tabs.sendMessage(tab.id, 'stats', res => {
     if (chrome.runtime.lastError || !res) return $('stats').textContent = 'Open Ads Manager, or reload that tab.';
     data = res;

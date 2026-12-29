@@ -1,14 +1,17 @@
 # Publish Meta Ads Post ID Finder to the Chrome Web Store
 
-Everything needed for the first public release (v1.6.3) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
+Everything needed for the first public release (v1.6.5) in one place: checklist, copy-paste store listing, privacy answers, permission justifications, and a step-by-step publishing guide.
 
-> **One-time placeholders to replace before going live**
+> **Configured values**
+>
+> - Live site origin: `https://meta-ads-post-id-finder.piyushkumar.me`
+> - Support email: `piyushkumar2198@gmail.com`
+>
+> **Remaining placeholder**
 >
 > | Placeholder | Replace with | Found in |
 > | --- | --- | --- |
-> | `https://your-domain.com` | Your live landing page origin (no trailing slash) | `site/index.html`, `site/privacy.html`, `site/feedback.html`, `site/thank-you.html`, `site/robots.txt`, `site/sitemap.xml`, `background.js`, `popup.html` |
-> | `YOUR_EXTENSION_ID` | The 32-character item ID from the Chrome Web Store dashboard URL | `site/index.html`, `site/privacy.html` |
-> | `support@your-domain.com` | A support email you monitor | `site/index.html`, `site/privacy.html`, this file |
+> | `YOUR_EXTENSION_ID` | The 32-character item ID from the Chrome Web Store dashboard URL | `site/index.html`, `site/privacy.html`, `site/thank-you.html` |
 >
 > `YOUR_EXTENSION_ID` and the public store URL only exist after you create the item in Step 4. Deploy the landing page and privacy policy first (the store listing asks for their URLs), then fill the store URL in after approval.
 
@@ -18,17 +21,17 @@ Everything needed for the first public release (v1.6.3) in one place: checklist,
 
 | Asset | Path | Spec | Status |
 | --- | --- | --- | --- |
-| Extension upload package | `dist/meta-ads-post-id-finder-v1.6.3.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
+| Extension upload package | `dist/meta-ads-post-id-finder-v1.6.5.zip` | ZIP, `manifest.json` at root, runtime files only | Built by `./scripts/package.sh` |
 | Store icon | `store/icon-128.png` | 128 × 128 PNG | Ready |
 | Screenshot 1 | `store/screenshots/01-post-id-column.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Screenshot 2 | `store/screenshots/02-one-click-copy.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Screenshot 3 | `store/screenshots/03-popup-live-counts.png` | 1280 × 800, 24-bit PNG, no alpha | Ready (real capture, redacted) |
 | Small promo tile | `store/promo/small-promo-tile-440x280.png` | 440 × 280, 24-bit PNG, no alpha | Ready |
 | Marquee promo tile (optional) | `store/promo/marquee-1400x560.png` | 1400 × 560, 24-bit PNG, no alpha | Ready |
-| Landing page | `site/index.html` + `site/styles.css` + `site/assets/` | Static HTML/CSS, no build step | Ready (replace placeholders) |
-| Feedback forms | `site/feedback.html`, `site/uninstall-feedback.html`, `site/forms.js`, `site/thank-you.html` | Static HTML + Tally embeds; both redirect to the thank-you page | Ready (replace placeholders) |
-| Privacy policy | `site/privacy.html` | Static HTML | Ready (replace placeholders) |
-| SEO files | `site/robots.txt`, `site/sitemap.xml`, `site/assets/og-image.png` | Sitemap + 1200 × 630 OG image | Ready (replace domain) |
+| Landing page | `site/index.html` + `site/styles.css` + `site/assets/` | Static HTML/CSS, no build step | Ready (YOUR_EXTENSION_ID pending) |
+| Feedback forms | `site/feedback.html`, `site/uninstall-feedback.html`, `site/forms.js`, `site/thank-you.html` | Static HTML + Tally embeds; both redirect to the thank-you page | Ready |
+| Privacy policy | `site/privacy.html` | Static HTML | Ready (YOUR_EXTENSION_ID pending) |
+| SEO files | `site/robots.txt`, `site/sitemap.xml`, `site/assets/og-image.png` | Sitemap + 1200 × 630 OG image | Ready |
 | Artwork source | `store/promo/promo.html`, `scripts/process-screenshots.py`, `scripts/render-assets.sh` | Crops/redacts real captures; renders promos + OG image | Optional |
 
 ### Screenshot order and alt text
@@ -70,7 +73,7 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 - [ ] **Public landing page** and **public privacy policy URL** (the `site/` folder deployed to HTTPS hosting).
 - [ ] **Support email** that you monitor.
 - [ ] Latest code committed; tests pass: `node --test tests/core.test.js`.
-- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.3.zip`.
+- [ ] Upload ZIP rebuilt: `./scripts/package.sh` → `dist/meta-ads-post-id-finder-v1.6.5.zip`.
 
 ---
 
@@ -78,20 +81,17 @@ Both scripts need `python3` with Pillow; `render-assets.sh` also needs Google Ch
 
 ### Step 1: Finalize and deploy the website
 
-1. Pick your domain and email, then replace the two placeholders that exist before publishing across `site/` (leave `YOUR_EXTENSION_ID` for Step 8):
+1. The site origin (`https://meta-ads-post-id-finder.piyushkumar.me`) and support email (`piyushkumar2198@gmail.com`) are already configured across `site/`, `popup.html`, and `background.js`. Leave `YOUR_EXTENSION_ID` for Step 8; verify with:
    ```sh
-   # Example for macOS. Edit the two values first, then verify with grep.
-   sed -i '' 's|https://your-domain.com|https://example.com|g; s|support@your-domain.com|you@example.com|g' site/index.html site/privacy.html site/feedback.html site/thank-you.html site/robots.txt site/sitemap.xml background.js popup.html
-   grep -rn "your-domain" site/ background.js popup.html
+   grep -rn "YOUR_EXTENSION_ID" site/
    ```
-   `YOUR_EXTENSION_ID` stays until Step 8; the privacy policy URL and landing page URL are what the store needs now.
 2. Deploy the `site/` directory to any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, S3). No build step is required. See `site/README.md`.
 3. Verify in a private window:
-   - `https://your-domain.com/` loads over HTTPS.
-   - `https://your-domain.com/privacy.html` loads **without login** and has no `noindex`.
-   - `https://your-domain.com/feedback.html` and `https://your-domain.com/uninstall-feedback.html` load the Tally forms, and submitting each lands on `https://your-domain.com/thank-you.html`.
-   - `https://your-domain.com/sitemap.xml` and `robots.txt` show the real domain.
-   - Open Graph image loads: `https://your-domain.com/assets/og-image.png`.
+   - `https://meta-ads-post-id-finder.piyushkumar.me/` loads over HTTPS.
+   - `https://meta-ads-post-id-finder.piyushkumar.me/privacy.html` loads **without login** and has no `noindex`.
+   - `https://meta-ads-post-id-finder.piyushkumar.me/feedback.html` and `https://meta-ads-post-id-finder.piyushkumar.me/uninstall-feedback.html` load the Tally forms, and submitting each lands on `https://meta-ads-post-id-finder.piyushkumar.me/thank-you.html`.
+   - `https://meta-ads-post-id-finder.piyushkumar.me/sitemap.xml` and `robots.txt` show the real domain.
+   - Open Graph image loads: `https://meta-ads-post-id-finder.piyushkumar.me/assets/og-image.png`.
 4. Optional but recommended: add the site to Google Search Console, submit `sitemap.xml`, and run the URL through the Rich Results Test (JSON-LD includes `SoftwareApplication` and `FAQPage`).
 
 ### Step 2: Build and test the upload package
@@ -123,7 +123,7 @@ node --test tests/core.test.js
 ### Step 4: Create the item and upload the package
 
 1. Dashboard → **Items** → **+ New item**.
-2. Upload `dist/meta-ads-post-id-finder-v1.6.3.zip`.
+2. Upload `dist/meta-ads-post-id-finder-v1.6.5.zip`.
 3. Wait for the upload to process. The dashboard shows the item with a draft status and gives you a 32-character **item ID** in the URL (`.../detail/<ITEM_ID>/...`). Copy that ID; it becomes `YOUR_EXTENSION_ID`.
 4. If the dashboard shows errors (manifest, permissions, icon), fix and re-upload before filling the listing.
 
@@ -143,9 +143,9 @@ Use the values below. Copy-paste blocks are provided so you do not have to retyp
 | Small promo tile (optional but recommended) | `store/promo/small-promo-tile-440x280.png` |
 | Marquee promo tile (optional) | `store/promo/marquee-1400x560.png` |
 | Promo video | Skipped |
-| Official URL / Homepage | `https://your-domain.com/` |
-| Support URL | `https://your-domain.com/#faq` (or a support page you monitor) |
-| Privacy policy URL | `https://your-domain.com/privacy.html` |
+| Official URL / Homepage | `https://meta-ads-post-id-finder.piyushkumar.me/` |
+| Support URL | `https://meta-ads-post-id-finder.piyushkumar.me/#faq` (or a support page you monitor) |
+| Privacy policy URL | `https://meta-ads-post-id-finder.piyushkumar.me/privacy.html` |
 | Mature content | No |
 
 Click **Save draft** when done. You can also upload the icon/promo assets from the **Store listing** tab and drag screenshots into the numbered order.
@@ -159,7 +159,7 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 - **Remote code:** select **No, I am not using remote code** and paste the explanation.
 - **Data usage:** select **none** of the data types. The extension does not transmit data off the device. If a reviewer asks about page content, use the prepared explanation.
 - **Certifications:** tick all three Limited Use certifications and agree to the Chrome Web Store User Data Policy.
-- **Privacy policy URL:** `https://your-domain.com/privacy.html`.
+- **Privacy policy URL:** `https://meta-ads-post-id-finder.piyushkumar.me/privacy.html`.
 
 ### Step 7: Distribution tab and submit
 
@@ -177,7 +177,7 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 
 1. The item status becomes **Published**. Open the public listing (the dashboard links to it) and copy the full store URL, which looks like:
    `https://chromewebstore.google.com/detail/meta-ads-post-id-finder/YOUR_EXTENSION_ID`
-2. Replace every remaining `YOUR_EXTENSION_ID` in `site/index.html` and `site/privacy.html` with the real ID, then redeploy `site/`. Verify every “Add to Chrome” button opens the live listing.
+2. Replace every remaining `YOUR_EXTENSION_ID` in `site/index.html`, `site/privacy.html`, and `site/thank-you.html` with the real ID, then redeploy `site/`. Verify every “Add to Chrome” button opens the live listing.
 3. Test the live listing:
    - Open the store listing in a private Chrome window and click **Add to Chrome**.
    - Open Meta Ads Manager → Ads tab in a fresh profile; confirm the column appears.
@@ -187,11 +187,11 @@ Open the item’s **Privacy** (Privacy practices) tab and fill it with the exact
 4. Update the store listing **Support URL** / **Homepage URL** if your final URLs differ from the draft.
 5. Tag the release in git:
    ```sh
-   git tag v1.6.3
+   git tag v1.6.5
    git push --tags
    ```
    (Only push the tag if the repo is public and you want the release recorded.)
-6. Optional: submit `https://your-domain.com/sitemap.xml` to Google Search Console if you have not already.
+6. Optional: submit `https://meta-ads-post-id-finder.piyushkumar.me/sitemap.xml` to Google Search Console if you have not already.
 
 ---
 
@@ -236,11 +236,11 @@ COMPATIBILITY
 DISCLAIMER
 Meta Ads Post ID Finder is an independent tool and is not affiliated with or endorsed by Meta Platforms, Inc. Facebook and Meta are trademarks of Meta Platforms, Inc.
 
-Support: support@your-domain.com
-Privacy policy: https://your-domain.com/privacy.html
+Support: piyushkumar2198@gmail.com
+Privacy policy: https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 ```
 
-> Before pasting the last two lines, replace `support@your-domain.com` and `https://your-domain.com` with your real support email and domain.
+> The last two lines are already filled with the configured support email and live domain.
 
 ### 4.3 Category, language, and URLs
 
@@ -248,9 +248,9 @@ Privacy policy: https://your-domain.com/privacy.html
 | --- | --- |
 | Category | Productivity |
 | Language | English (United States) |
-| Official URL / Homepage | `https://your-domain.com/` |
-| Support URL | `https://your-domain.com/#faq` |
-| Privacy policy URL | `https://your-domain.com/privacy.html` |
+| Official URL / Homepage | `https://meta-ads-post-id-finder.piyushkumar.me/` |
+| Support URL | `https://meta-ads-post-id-finder.piyushkumar.me/#faq` |
+| Privacy policy URL | `https://meta-ads-post-id-finder.piyushkumar.me/privacy.html` |
 
 ---
 
@@ -313,12 +313,12 @@ Meta Ads Post ID Finder does not collect or transmit user data. It reads Meta Ad
 ### 5.5 Privacy policy URL
 
 ```text
-https://your-domain.com/privacy.html
+https://meta-ads-post-id-finder.piyushkumar.me/privacy.html
 ```
 
 ---
 
-## 6. Step 9: Future updates (v1.6.3 and beyond)
+## 6. Step 9: Future updates (v1.6.5 and beyond)
 
 1. Make code changes and add/update tests in `tests/core.test.js`.
 2. Bump `version` in `manifest.json` (must be greater than the published version, e.g. `1.6.3`). Follow `AGENTS.md` for extension changes.
@@ -354,7 +354,7 @@ https://your-domain.com/privacy.html
 - [ ] Placeholders replaced in `site/` (domain, support email; store ID after approval)
 - [ ] `site/` deployed over HTTPS; landing page + `privacy.html` + feedback/uninstall forms + `thank-you.html` + `og-image.png` load in a private window
 - [ ] `node --test tests/core.test.js` passes
-- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.6.3.zip`
+- [ ] `./scripts/package.sh` created `dist/meta-ads-post-id-finder-v1.6.5.zip`
 - [ ] Unpacked smoke test passed in Chrome on Meta Ads Manager
 - [ ] Developer account: $5 paid, email verified, 2FA on, identity/publisher verification complete
 - [ ] New item created and ZIP uploaded
@@ -365,4 +365,4 @@ https://your-domain.com/privacy.html
 - [ ] Submitted for review
 - [ ] Approved → store URL + item ID put into `site/` and redeployed
 - [ ] Live install test from the public listing passed
-- [ ] Git tag `v1.6.3` created
+- [ ] Git tag `v1.6.5` created

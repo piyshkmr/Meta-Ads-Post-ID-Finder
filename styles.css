@@ -2,7 +2,7 @@
 [data-postid-pane] > div:not(.postid-col),
 [data-postid-pane] > span > div{margin-left:var(--postid-shift)!important}
 /* The column. Pinned to the scrolling viewport by cancelling the strip's translate. */
-.postid-col{position:absolute;top:0;bottom:0;left:var(--postid-x,0px);z-index:5;width:var(--postid-w);background:#fff;border-right:1px solid rgba(0,0,0,.1);box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-left:1px solid rgba(0,0,0,.1);font-family:var(--postid-font,inherit);font-size:14px;font-weight:400;line-height:20px;color:#1c2b33}
+.postid-col{position:absolute;top:0;bottom:0;left:0;z-index:5;width:var(--postid-w);background:#fff;border-right:1px solid rgba(0,0,0,.1);box-sizing:border-box;display:flex;align-items:center;padding:0 8px;border-left:1px solid rgba(0,0,0,.1);font-family:var(--postid-font,inherit);font-size:14px;font-weight:400;line-height:20px;color:#1c2b33}
 /* 16px = column padding + button border and padding, so the header lines up with the IDs. */
 .postid-head{padding-left:16px;font-weight:700}
 /* Plain white header and footer (no gradient). content.js copies colours and lines from Meta. */

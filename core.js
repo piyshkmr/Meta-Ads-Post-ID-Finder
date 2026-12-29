@@ -69,12 +69,13 @@
       ads, creatives, adCreative,
       add(r) {
         const s = r.effectiveObjectStoryId || r.objectStoryId;
-        if (r.adId && r.creativeId) adCreative.set(r.adId, r.creativeId);
+        if (r.adId && r.creativeId) put(adCreative, r.adId, r.creativeId);
         if (s) r.adId ? put(ads, r.adId, s) : put(creatives, r.creativeId, s);
       },
       storyFor(id) { // null = unknown or conflicting
         if (ads.has(id)) return ads.get(id);
-        return creatives.get(adCreative.get(id)) || null;
+        const creativeId = adCreative.get(id);
+        return (creativeId && creatives.get(creativeId)) || null;
       },
       // Every ad ID clue in a row must agree, otherwise no match.
       match(numbers) {
@@ -88,8 +89,9 @@
   const format = (story, full) => !STORY.test(story) ? '' : full ? story : story.split('_')[1];
 
   // postMessage can be sent by any script on the page, so check the shape before storing.
-  const isValidRecord = r => !!r && [r.adId, r.creativeId].every(v => v == null || NUM.test(v)) && !!(r.adId || r.creativeId) &&
-    [r.effectiveObjectStoryId, r.objectStoryId].every(v => v == null || STORY.test(v));
+  const isValidRecord = r => !!r && [r.adId, r.creativeId].every(v => v == null || (typeof v === 'string' && NUM.test(v))) &&
+    !!(r.adId || r.creativeId) &&
+    [r.effectiveObjectStoryId, r.objectStoryId].every(v => v == null || (typeof v === 'string' && STORY.test(v)));
 
   const api = { isValidRecord, extract, parseBody, createStore, format };
   if (typeof module !== 'undefined') module.exports = api; else g.__PostIdCore = api;
